@@ -1,32 +1,42 @@
 #!/usr/bin/env python3
-"""Your Mom's Most Repeated Line — make.fun entry (program/v1).
+"""Make.fun entry: "Your Mom's Most Repeated Line".
 
-Writes one line — the sentence the entrant's mom has repeated ten
-thousand times, in her own words — to /output/entry.txt.
+This program writes a single sentence to /output/entry.txt — the
+sentence the entrant's mom repeats most often, word for word the way
+she says it at home.
 
-Stdlib only: no third-party imports, no network, no files read from
-outside this repository.
+The sentence, in Indonesian:
+    Jangan duduk di lantai dingin, nanti masuk angin — lantainya baru dipel!
+
+In English: "Don't sit on the cold floor, you'll catch masuk angin —
+the floor was just mopped!" Masuk angin is the folk ailment every
+Indonesian mother blames on cold floors, draughts and wet hair, and
+"baru dipel" is the exact recurring scene: she has just mopped, the
+tiles are cold and still damp, and there you are sitting on them.
+Again.
+
+Stdlib only. No network access, no files read from outside this repo.
 """
 
-import os
+from pathlib import Path
 
-LINE = "Jangan duduk di lantai dingin, nanti masuk angin \u2014 lantainya baru dipel!"
+OUTPUT_PATH = Path("/output/entry.txt")
 
-# The line, in English: "Don't sit on the cold floor, you'll catch
-# masuk angin (the wind) — the floor was just mopped!" "Masuk angin"
-# is the folk ailment every Indonesian mom blames on cold floors, cold
-# wind and wet hair; "baru dipel" (just mopped) is the exact recurring
-# moment — she has just mopped, the tiles are cold and damp, and there
-# you are, sitting on them. Again.
+LINE = (
+    "Jangan duduk di lantai dingin, "
+    "nanti masuk angin — lantainya baru dipel!"
+)
 
 
-def main():
-    os.umask(0o022)
-    os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE)
-    os.chmod(path, 0o644)
+def write_entry() -> None:
+    """Write the line to /output/entry.txt with mode 0644."""
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(LINE, encoding="utf-8")
+    OUTPUT_PATH.chmod(0o644)
+
+
+def main() -> None:
+    write_entry()
 
 
 if __name__ == "__main__":
